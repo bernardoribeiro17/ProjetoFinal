@@ -1,0 +1,21 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: backend-config
+  namespace: gerenciador-tarefas
+data:
+  DB_HOST: postgres
+  DB_PORT: "5432"
+  DB_NAME: tarefas_db
+  PORT: "3000"
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: backend-secret
+  namespace: gerenciador-tarefas
+type: Opaque
+stringData:
+  DB_USER: postgres
+  DB_PASSWORD: postgres
+  JWT_SECRET: troque_este_segredo
